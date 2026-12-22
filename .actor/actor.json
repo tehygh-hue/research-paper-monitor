@@ -1,0 +1,26 @@
+{
+  "$schema": "https://apify.com/schemas/v1/actor.ide.json",
+  "actorSpecification": 1,
+  "name": "research-paper-monitor",
+  "title": "Research Paper Monitor — arXiv + PubMed Unified Search & Only-New Alerts",
+  "description": "Monitor research papers with official, key-free public APIs only: the arXiv Atom API and NCBI PubMed E-utilities. One normalized schema for both sources with keyword, author, arXiv category, MeSH and date filters, cross-source de-duplication by DOI / arXiv ID / PMID / title, source-level failure isolation and incremental 'only new' monitoring for scheduled runs.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "meta": {
+    "templateId": "python-start",
+    "generatedBy": "handoff-apify-actor-04"
+  },
+  "inputSchema": "./input_schema.json",
+  "outputSchema": "./output_schema.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "dockerfile": "../Dockerfile",
+  "defaultRunOptions": {
+    "build": "latest",
+    "timeoutSecs": 600,
+    "memoryMbytes": 512
+  },
+  "minMemoryMbytes": 128,
+  "maxMemoryMbytes": 1024
+}

@@ -1,0 +1,39 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Research Paper Monitor output",
+  "description": "One normalized record per research paper collected from the official arXiv Atom API and/or NCBI PubMed E-utilities, de-duplicated across sources into a single row. Stored in the default dataset and exportable as JSON, CSV, Excel or HTML.",
+  "properties": {
+    "dataset": {
+      "type": "string",
+      "title": "Research papers",
+      "description": "Normalized research paper records (one object per unique paper).",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  },
+  "fields": {
+    "id": { "type": "string", "description": "Stable unique ID: doi:<doi> when a DOI exists, else arxiv:<arxiv_id>, else pubmed:<pmid>." },
+    "source": { "type": "string", "description": "Primary source first seen for this paper: arxiv | pubmed." },
+    "sources": { "type": "array", "description": "Every source that returned this paper (e.g. [\"arxiv\",\"pubmed\"] for a merged cross-source duplicate).", "items": { "type": "string" } },
+    "title": { "type": "string", "description": "Paper title." },
+    "abstract": { "type": "string", "description": "Abstract text (PubMed structured abstracts keep their section labels, e.g. 'BACKGROUND: ...')." },
+    "authors": { "type": "array", "description": "Author names in publication order.", "items": { "type": "string" } },
+    "journal": { "type": "string", "description": "Journal name (PubMed Journal Title; arXiv journal_ref when supplied, otherwise empty)." },
+    "doi": { "type": "string", "description": "Normalized DOI (lowercase, without https://doi.org/ prefix); empty when none." },
+    "arxiv_id": { "type": "string", "description": "arXiv identifier without version suffix, e.g. 2612.12434; empty for PubMed-only records." },
+    "pmid": { "type": "string", "description": "PubMed PMID as a string; empty for arXiv-only records." },
+    "pmcid": { "type": "string", "description": "PubMed Central ID (e.g. PMC13885668); empty when none." },
+    "categories": { "type": "array", "description": "arXiv categories (primary first), e.g. [\"cs.AI\",\"cs.LG\"]; empty for PubMed-only records.", "items": { "type": "string" } },
+    "mesh_terms": { "type": "array", "description": "PubMed MeSH descriptor names; empty for arXiv-only records.", "items": { "type": "string" } },
+    "keywords": { "type": "array", "description": "PubMed author keywords; empty for arXiv-only records.", "items": { "type": "string" } },
+    "publication_types": { "type": "array", "description": "PubMed publication types (e.g. Journal Article, Review); empty for arXiv-only records.", "items": { "type": "string" } },
+    "published_at": { "type": "string", "description": "Publication date/time in ISO 8601 UTC (arXiv submitted date; PubMed electronic ArticleDate, else journal issue date)." },
+    "published_ts": { "type": "integer", "description": "Publication date/time as Unix timestamp (seconds, UTC)." },
+    "updated_at": { "type": "string", "description": "Last updated time (arXiv updated date or PubMed DateRevised) in ISO 8601 UTC; empty when unknown." },
+    "url": { "type": "string", "description": "Primary page URL: arXiv abstract page or PubMed record page." },
+    "arxiv_url": { "type": "string", "description": "arXiv abstract URL (https://arxiv.org/abs/<id>); empty when no arXiv ID." },
+    "pubmed_url": { "type": "string", "description": "PubMed record URL (https://pubmed.ncbi.nlm.nih.gov/<pmid>/); empty when no PMID." },
+    "pdf_url": { "type": "string", "description": "arXiv PDF URL (https://arxiv.org/pdf/<id>); empty when no arXiv ID." },
+    "matched_keyword": { "type": "string", "description": "Client-side include keyword that matched, or the topic query that returned the paper; empty when neither." },
+    "collected_at": { "type": "string", "description": "When this Actor collected the record (ISO 8601 UTC)." }
+  }
+}

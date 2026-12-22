@@ -1,0 +1,130 @@
+{
+  "title": "Research Paper Monitor input",
+  "description": "Pick research paper sources — arXiv (Atom API) and/or PubMed (NCBI E-utilities) — then narrow with topic queries, authors, arXiv categories, PubMed MeSH terms and a date window. Keywords are filtered on the full record (title, abstract, authors, MeSH, categories). With 'Only new since the previous run' the Actor emits only papers it has not delivered before, ideal for scheduled monitoring.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "sources": {
+      "title": "Sources",
+      "type": "array",
+      "description": "Where to collect from: 'arxiv' (export.arxiv.org Atom API) and/or 'pubmed' (NCBI E-utilities esearch + efetch). Both are official and require no API key. Leave empty for [\"arxiv\", \"pubmed\"].",
+      "editor": "stringList",
+      "default": ["arxiv", "pubmed"],
+      "items": {
+        "type": "string"
+      },
+      "example": ["arxiv", "pubmed"]
+    },
+    "searchQueries": {
+      "title": "Topic queries",
+      "type": "array",
+      "description": "One topic query per entry, e.g. [\"large language model\", \"CRISPR\"] — arXiv: all:\"<query>\"; PubMed: (<query>) with automatic term mapping. Queries are combined with the other filters by AND; multiple queries are run separately and merged (duplicates removed). Leave empty to collect newest papers matching only the other filters.",
+      "editor": "stringList",
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "example": ["large language model", "protein structure prediction"]
+    },
+    "authors": {
+      "title": "Authors",
+      "type": "array",
+      "description": "Author names to restrict results to (OR across entries). arXiv: au:\"Name\". PubMed: \"Name\"[Author] (e.g. \"Topol EJ\"). Leave empty for any author.",
+      "editor": "stringList",
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "example": ["Yoshua Bengio", "Topol EJ"]
+    },
+    "arxivCategories": {
+      "title": "arXiv categories",
+      "type": "array",
+      "description": "arXiv category codes to restrict results to (OR across entries), e.g. cs.AI, cs.LG, cs.CL, stat.ML, q-bio.GN. Used only for the arXiv source. Leave empty for all categories.",
+      "editor": "stringList",
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "example": ["cs.AI", "cs.LG"]
+    },
+    "pubmedMeSH": {
+      "title": "PubMed MeSH terms",
+      "type": "array",
+      "description": "PubMed MeSH terms to restrict results to (OR across entries), e.g. Neoplasms, Large Language Models, CRISPR-Cas Systems. Used only for the PubMed source. Leave empty for no MeSH restriction.",
+      "editor": "stringList",
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "example": ["Large Language Models", "Neoplasms"]
+    },
+    "keywords": {
+      "title": "Include keywords",
+      "type": "array",
+      "description": "Case-insensitive substring filter applied to every record after collection: kept when ANY keyword appears in the title, abstract, authors, journal, MeSH terms, categories, PubMed keywords or DOI. Leave empty to keep everything.",
+      "editor": "stringList",
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "example": ["clinical", "randomized"]
+    },
+    "excludeKeywords": {
+      "title": "Exclude keywords",
+      "type": "array",
+      "description": "Drop a record when ANY of these case-insensitive keywords appears in the same full-record text.",
+      "editor": "stringList",
+      "default": [],
+      "items": {
+        "type": "string"
+      },
+      "example": ["review", "editorial"]
+    },
+    "lookbackHours": {
+      "title": "Lookback hours",
+      "type": "integer",
+      "description": "Only keep papers published within this many hours from now (UTC). Used when 'Since' is empty. Default 168 (7 days). Both APIs are also filtered server-side to this window.",
+      "default": 168,
+      "minimum": 1,
+      "maximum": 8760
+    },
+    "since": {
+      "title": "Since (date/time)",
+      "type": "string",
+      "description": "Optional explicit start date (YYYY-MM-DD or ISO 8601, UTC). Overrides 'Lookback hours'.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "until": {
+      "title": "Until (date/time)",
+      "type": "string",
+      "description": "Optional explicit end date (YYYY-MM-DD or ISO 8601, UTC). Defaults to now. When set, records published after this date are also dropped client-side.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "maxItemsPerSource": {
+      "title": "Max items per source",
+      "type": "integer",
+      "description": "Cap on raw papers pulled from each source before de-duplication and filters (newest first). Default 100.",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 1000
+    },
+    "onlyNew": {
+      "title": "Only new since the previous run",
+      "type": "boolean",
+      "description": "Skip papers already delivered by an earlier run of this Actor (tracked by DOI / arXiv ID / PMID / title keys in the named key-value store 'research-paper-monitor-state'). Ideal for scheduled monitoring: each run pushes only fresh papers.",
+      "default": false
+    },
+    "requestDelaySecs": {
+      "title": "Delay between requests (seconds)",
+      "type": "number",
+      "description": "Base pause between API calls. The Actor always keeps at least 3 seconds between arXiv requests (arXiv API Terms of Use) and at least 0.4 seconds between PubMed requests (NCBI limit of 3 requests/second without an API key). 429/5xx responses are retried with exponential backoff.",
+      "default": 0.4,
+      "minimum": 0,
+      "maximum": 10
+    }
+  },
+  "required": []
+}

@@ -1,0 +1,10 @@
+# Local research, tests and caches are not part of the Actor image.
+research/
+tests/
+test_results/
+MARKET_RESEARCH.md
+DEPLOYMENT_CHECKLIST.md
+__pycache__/
+*.pyc
+.venv/
+.env

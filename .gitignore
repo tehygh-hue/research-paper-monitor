@@ -1,0 +1,9 @@
+# Local research, test artifacts and caches are not part of the published Actor
+research/
+test_results/
+MARKET_RESEARCH.md
+DEPLOYMENT_CHECKLIST.md
+__pycache__/
+*.pyc
+.venv/
+.env

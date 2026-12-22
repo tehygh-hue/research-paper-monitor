@@ -1,0 +1,37 @@
+{
+  "actorSpecification": 1,
+  "views": {
+    "overview": {
+      "title": "Research papers",
+      "transformation": {
+        "fields": [
+          "published_at",
+          "source",
+          "sources",
+          "journal",
+          "title",
+          "authors",
+          "pmid",
+          "arxiv_id",
+          "doi",
+          "url"
+        ]
+      },
+      "display": {
+        "component": "table",
+        "properties": {
+          "published_at": { "label": "Published", "format": "date" },
+          "source": { "label": "Source" },
+          "sources": { "label": "Found in" },
+          "journal": { "label": "Journal" },
+          "title": { "label": "Title" },
+          "authors": { "label": "Authors" },
+          "pmid": { "label": "PMID" },
+          "arxiv_id": { "label": "arXiv ID" },
+          "doi": { "label": "DOI" },
+          "url": { "label": "URL", "format": "link" }
+        }
+      }
+    }
+  }
+}
